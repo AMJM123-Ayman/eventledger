@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\ExpenseCategory;
 use App\Models\Invoice;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Models\Service;
 use App\Models\User;
 use App\Reports\EventProfitability;
 use App\Support\Money;
@@ -44,13 +46,16 @@ class DemoSeederTest extends TestCase
         $order = Order::query()->where('event_date', '>=', today())->orderBy('event_date')->first();
         $issued = Invoice::query()->issued()->first();
         $draft = Invoice::query()->whereNull('number')->sole();
+        // Real ids: MySQL keeps auto-increment counters across rolled-back tests.
+        $service = Service::query()->firstOrFail();
+        $category = ExpenseCategory::query()->firstOrFail();
 
         foreach ([
             '/', '/?range=month', '/?range=quarter', '/?range=year', '/?range=custom&from=2026-11-01&to=2026-11-30',
             '/orders', '/orders?when=past', '/orders?when=all&q=Villa', '/orders/create', "/orders/{$order->id}", "/orders/{$order->id}/profit",
             '/tasks', '/tasks?team=florist&finished=1', '/invoices', '/invoices?show=overdue', '/invoices?show=paid',
             "/invoices/create?order={$order->id}", "/invoices/{$issued->id}", "/invoices/{$issued->id}/print",
-            "/invoices/{$draft->id}", "/invoices/{$draft->id}/edit", '/expenses', '/expenses?category=1', '/services', '/services/1/edit',
+            "/invoices/{$draft->id}", "/invoices/{$draft->id}/edit", '/expenses', "/expenses?category={$category->id}", '/services', "/services/{$service->id}/edit",
         ] as $url) {
             $this->actingAs($owner)->get($url)->assertOk();
         }

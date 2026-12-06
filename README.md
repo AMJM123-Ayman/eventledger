@@ -26,7 +26,7 @@ I built it as a working sample for a client brief from a decor company in Dubai 
 ## Stack
 
 - PHP 8.3+ (tested on 8.4.28), Laravel 13
-- MySQL 8 or MariaDB in production; SQLite for local use and tests
+- MySQL 8 or MariaDB in production; SQLite for local use and tests (the suite also passes on MySQL 8.4)
 - Blade, plain CSS and a little vanilla JavaScript. No Node and no build step, so it runs on ordinary cPanel hosting.
 - Chart.js 4 from jsDelivr for the dashboard charts
 
